@@ -1,3 +1,58 @@
+# Web development fork
+
+A minimal fork of [mattpocock/skills](https://github.com/mattpocock/skills), kept as one commit on top of `upstream/main`. The upstream README follows unchanged below this section.
+
+## What this fork changes
+
+- **`implement`** and **`implement-spec`** follow the repo's coding standards, run its documented pre-push checks, and finish with a ready-to-merge PR. The PR stays a draft until the checks, live verification, and CI are green. A human merges.
+- Both verify new or changed behaviour live, UI or backend, in an environment running the branch's code: preview, else `tst`, else local dev. Checks, tests, or environments the repo does not have are recorded as skipped and do not block. Screenshots of visual changes come back in the final response and are never committed.
+- `implement` builds and verifies in the main session. `implement-spec` delegates to subagents.
+- The release workflow is removed. No skills are added.
+
+The pages under `docs/` still describe the upstream behaviour of these two skills.
+
+## Install this fork
+
+Use only this command, from the root of your app repo. The install instructions further down install the upstream skills, not this fork.
+
+```bash
+npx skills@latest add Qemothy/skills -a claude-code -a codex -a opencode -a antigravity
+```
+
+## Describe your environments
+
+Add this to the app repo's `AGENTS.md` or `CLAUDE.md` so live verification knows where to run. Keep only the environments you have, and name credentials without ever writing their values.
+
+```markdown
+## Environments
+
+### preview
+- URL: how to find the PR preview URL
+- Deploy check: the CI job or status check to wait for
+
+### tst
+- URL: https://tst.example.com
+- Deploy: how to get a branch onto it, if possible
+
+### dev
+- Start: `npm run dev`
+- URL: http://localhost:3000
+
+### Testing
+- E2E: `npm run e2e`, or "Playwright MCP"
+- Login: `TEST_USER_EMAIL` and `TEST_USER_PASSWORD`
+```
+
+## Sync with upstream
+
+```bash
+git fetch upstream
+git rebase upstream/main
+git push --force-with-lease origin main
+```
+
+---
+
 <p>
   <a href="https://www.aihero.dev/s/skills-newsletter">
     <picture>
