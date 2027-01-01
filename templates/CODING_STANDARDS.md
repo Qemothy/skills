@@ -17,8 +17,6 @@ Breaking a **MUST** is a defect. Every other rule is a default: this codebase's 
 
 ## Topics
 
-Read only the topics for the areas the diff touches.
-
 - [Security](./docs/standards/security.md): endpoints, login, permissions, tenants, user-supplied URLs, files, secrets, logs
 - [API](./docs/standards/api.md): routes, input validation, request and response shapes, events
 - [Data](./docs/standards/data.md): schema, migrations, queries, transactions, caching
