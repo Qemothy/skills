@@ -4,11 +4,11 @@ A minimal fork of [mattpocock/skills](https://github.com/mattpocock/skills), kep
 
 ## What this fork changes
 
-- **`implement`** and **`implement-spec`** follow the repo's coding standards, run its documented pre-push checks, and finish with a ready-to-merge PR. The PR stays a draft until the checks, live verification, and CI are green. A human merges.
+- **`implement`** and **`implement-spec`** review against the repo's coding standards, run its documented pre-push checks, and finish with a ready-to-merge PR. The PR stays a draft until the checks, live verification, and CI are green. A human merges.
 - Both verify new or changed behaviour live, UI or backend, in an environment running the branch's code: preview, else `tst`, else local dev. Checks the repo does not document, and environments it does not have, are recorded as skipped and do not block. Screenshots of visual changes come back in the final response and are never committed.
 - `implement` builds and verifies in the main session. `implement-spec` delegates to subagents.
 - [`templates/CODING_STANDARDS.md`](./templates/CODING_STANDARDS.md) is a lean core of coding standards for web apps, with topic files in [`templates/docs/standards/`](./templates/docs/standards/), to copy into your app repo.
-- `implement`, `implement-spec`, and `code-review` read the core plus only the topic files the work touches. **`retro`** adds new rules to a topic file by default.
+- Only the reviewer reads the coding standards: **`code-review`** takes the core plus the topic files the diff touches. Implementers are not given them. **`retro`** keeps them up to date, adding new rules to a topic file by default.
 - The release workflow is removed. No skills are added.
 
 The pages under `docs/` still describe the upstream behaviour of these skills.

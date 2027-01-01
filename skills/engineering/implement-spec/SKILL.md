@@ -20,7 +20,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 ## Steps
 
-1. Read the spec and tickets to understand the task graph. Locate the repo's coding standards, documented pre-push checks and environment notes, and pass their paths to the subagents that need them.
+1. Read the spec and tickets to understand the task graph. Locate the repo's documented pre-push checks and environment notes, and pass their paths to the subagents that need them.
 
 2. (optional) Use an **exploration subagent** to conduct any exploration required by the tickets - relevant codebase files or external documentation. Ensure the exploration subagent can save files - it should save its markdown notes in a directory outside the repo, accessible by all future subagents. This lets **implementer subagents** focus on implementation rather than exploration.
 
@@ -28,7 +28,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 4. Use a fresh **implementer subagent** for each ticket, each in its own worktree on its own branch. Each implementer subagent:
    - confirms its worktree is based on the integration branch before starting, and resets onto it if not;
-   - reads the coding standards, plus any topic files they link to for the areas its ticket touches, then calls the Skill tool with `tdd` to build the ticket;
+   - calls the Skill tool with `tdd` to build the ticket;
    - runs the fast checks: its own tests, linters, and formatters;
    - merges the integration branch tip into its own branch before reporting done.
 

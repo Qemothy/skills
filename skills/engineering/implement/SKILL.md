@@ -9,7 +9,7 @@ Implement the work described by the user in the spec or tickets.
 If the user passes a ticket reference, fetch it (and its spec, if any) from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
 
 1. **Branch.** Unless told otherwise, create a branch named after the ticket or spec from the default branch. Fetch first: the local default branch may be ahead of `origin`, never behind.
-2. **Build.** Read the repo's coding standards, plus any topic files they link to for the areas this work touches. Before you change behaviour, call the Skill tool with "tdd". Run typechecking and single test files regularly. Commit.
+2. **Build.** Before you change behaviour, call the Skill tool with "tdd". Run typechecking and single test files regularly. Commit.
 3. **Review.** Call the Skill tool with "code-review" once, on all commits made in this session. Commit any fixes on top.
 4. **Check.** Run every pre-push check the repo documents. Fix failures. If none are documented, record the checks as skipped and say so in the PR.
 5. **Open a draft PR** that closes the ticket.

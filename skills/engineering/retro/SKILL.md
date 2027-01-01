@@ -32,14 +32,14 @@ Remember that all work goes through two stages: implementation and review. The i
 
 The review agent has the least context pressure - it receives a diff, so no exploration needed. It often does not need to write code or debug.
 
-This means that the review agent should be responsible for imposing coding standards. The implementation agent reads them too, but only the core and the topics it touches, so keep both lean.
+This means that the review agent should be responsible for imposing coding standards, not the implementation agent.
 
 ### Files
 
 You have access to several files in the repo:
 
 - `CLAUDE.md`/`AGENTS.md`: these files are pushed to the context window of any agent working in this repo. They should be used incredibly sparingly, usually only for **navigation pointers** to other files.
-- `CODING_STANDARDS.md`: the core, read in full by every implementation and review agent. Add only repo facts an agent cannot guess, and rules that apply to nearly every change.
-- Topic files linked from `CODING_STANDARDS.md` (`docs/standards/*.md`): read only when the work touches that area. New rules go here by default. If no topic fits, create one and link it from the core, saying when to read it. Sharpen or replace an existing rule before adding another, and delete rules that no longer change behaviour.
+- `CODING_STANDARDS.md`: this file is read during review, not implementation. Keep it to repo facts an agent cannot guess, and rules that apply to nearly every change.
+- Topic files linked from `CODING_STANDARDS.md` (`docs/standards/*.md`): read during review when the diff touches that area. New rules go here by default. If no topic fits, create one and link it from the core, saying when to read it. Sharpen or replace an existing rule before adding another, and delete rules that no longer change behaviour.
 - Docs: use docs as references files, pointed to by other files. Look for existing docs before writing new ones.
 - Skills: use skills for docs (since their description goes into the agent's context window), or for user-invoked commands. Follow the advice in the `writing-for-agents` skill.
