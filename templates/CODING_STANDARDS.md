@@ -1,7 +1,5 @@
 # Coding Standards
 
-For reviewers: read this file for every review, then only the topic files for the areas the diff touches.
-
 Breaking a **MUST** is a defect. Every other rule is a default: this codebase's conventions win over it, and any other exception needs a stated reason.
 
 ## Every change
@@ -18,6 +16,8 @@ Breaking a **MUST** is a defect. Every other rule is a default: this codebase's 
 - Back claims with evidence: "faster" needs a measurement, "works" needs a run.
 
 ## Topics
+
+Read only the topics for the areas the diff touches.
 
 - [Security](./docs/standards/security.md): endpoints, login, permissions, tenants, user-supplied URLs, files, secrets, logs
 - [API](./docs/standards/api.md): routes, input validation, request and response shapes, events
