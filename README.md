@@ -4,8 +4,8 @@ A minimal fork of [mattpocock/skills](https://github.com/mattpocock/skills), kep
 
 ## What this fork changes
 
-- **`implement`** and **`implement-spec`** review against the repo's coding standards, run its documented pre-push checks, and finish with a ready-to-merge PR. The PR stays a draft until the checks, live verification, and CI are green. A human merges.
-- Both verify new or changed behaviour live, UI or backend, in an environment running the branch's code: preview, else `tst`, else local dev. Checks the repo does not document, and environments it does not have, are recorded as skipped and do not block. Screenshots of visual changes come back in the final response and are never committed.
+- **`implement`** and **`implement-spec`** review against the repo's coding standards, run the full test suite and its documented pre-push checks, and finish with a ready-to-merge PR. The PR stays a draft until the checks, live verification, and CI are green. A human merges.
+- Both verify new or changed behaviour live, UI or backend, in an environment running the branch's code: preview, else `tst`, else local dev. Tests or environments the repo does not have, and checks it does not document, are recorded as skipped and do not block. Screenshots of visual changes come back in the final response and are never committed.
 - `implement` builds and verifies in the main session. `implement-spec` delegates to subagents.
 - [`templates/CODING_STANDARDS.md`](./templates/CODING_STANDARDS.md) is a lean core of coding standards for web apps, with topic files in [`templates/docs/standards/`](./templates/docs/standards/), to copy into your app repo.
 - Only the reviewer reads the coding standards: **`code-review`** takes the core plus the topic files the diff touches. Implementers are not given them. **`retro`** keeps them up to date, adding new rules to a topic file by default.
@@ -36,7 +36,7 @@ Then fill in `This repo` in `CODING_STANDARDS.md` and delete the topics you do n
 
 ## List your checks
 
-Add this to the app repo's `AGENTS.md` or `CLAUDE.md`. `implement` and `implement-spec` run exactly these before finishing a PR, and skip the step if none are listed.
+Add this to the app repo's `AGENTS.md` or `CLAUDE.md`. `implement` and `implement-spec` run these plus the full test suite before finishing a PR. Checks you do not list are not run.
 
 ```markdown
 ## Checks
