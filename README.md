@@ -8,6 +8,7 @@ A minimal fork of [mattpocock/skills](https://github.com/mattpocock/skills), kep
 - Both verify new or changed behaviour live, UI or backend, in an environment running the branch's code: preview, else `tst`, else local dev. Tests or environments the repo does not have, and checks it does not document, are recorded as skipped and do not block. Screenshots of visual changes come back in the final response and are never committed.
 - `implement` builds and verifies in the main session. `implement-spec` delegates to subagents.
 - [`templates/CODING_STANDARDS.md`](./templates/CODING_STANDARDS.md) is a lean core of coding standards for web apps, with topic files in [`templates/docs/standards/`](./templates/docs/standards/), to copy into your app repo.
+- [`templates/AGENTS.md`](./templates/AGENTS.md) is a generic set of agent working rules (evidence, persistent previews, product-change framing, deterministic checks, recursive instructions) to copy into or merge with your app repo's `AGENTS.md`.
 - Only the reviewer reads the coding standards: **`code-review`** takes the core plus the topic files the diff touches. Implementers are not given them. **`retro`** keeps them up to date, adding new rules to a topic file by default.
 - The release workflow is removed. No skills are added.
 
@@ -27,12 +28,16 @@ The install command copies skills only. Run this from the root of your app repo.
 
 ```bash
 base=https://raw.githubusercontent.com/Qemothy/skills/main/templates
-for f in CODING_STANDARDS.md docs/standards/{security,api,data,jobs,frontend}.md; do
+for f in AGENTS.md CODING_STANDARDS.md docs/standards/{security,api,data,jobs,frontend}.md; do
   [ -e "$f" ] || curl -fsSL --create-dirs "$base/$f" -o "$f"
 done
 ```
 
 Then fill in `This repo` in `CODING_STANDARDS.md` and delete the topics you do not need, with their links. `retro` proposes further updates as you work.
+
+## Add the agent rules
+
+`templates/AGENTS.md` holds generic working rules: evidence, persistent previews, product-change framing, deterministic checks and recursive instruction maintenance. The copy command above includes it. In a new repo it becomes `AGENTS.md`; in an existing repo the loop skips it, so merge the rules into the existing `AGENTS.md` or `CLAUDE.md`.
 
 ## List your checks
 
