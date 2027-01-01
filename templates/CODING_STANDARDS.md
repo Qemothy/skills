@@ -1,6 +1,6 @@
 # Coding Standards
 
-Read this file for every change, then only the topic files for the areas you touch.
+For reviewers: read this file for every review, then only the topic files for the areas the diff touches.
 
 Breaking a **MUST** is a defect. Every other rule is a default: this codebase's conventions win over it, and any other exception needs a stated reason.
 
@@ -19,7 +19,6 @@ Breaking a **MUST** is a defect. Every other rule is a default: this codebase's 
 - Callers and tests go through a module's interface, never its tables or internals. Do not extract a function only to test it.
 - Each behaviour change gets a test that fails without it. Cover the failure paths too.
 - **MUST NOT** weaken, skip, or delete a test to get a green run.
-- Back claims with evidence: "faster" needs a measurement, "works" needs a run.
 
 ## Topics
 

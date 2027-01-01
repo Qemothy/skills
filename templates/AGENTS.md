@@ -1,28 +1,38 @@
-# Agent working rules
+# Agent instructions
 
-Repo-specific facts, checks and environments belong in `AGENTS.md` or
-`CLAUDE.md` beside these rules. Add this file's rules to that file, or rename it
-to `AGENTS.md` in a new repository.
+<!--
+Agents load this file on every turn. Keep only what they cannot find by looking,
+link to docs for the rest, and delete the sections you do not need.
+Copy it to your repo root, or merge it into the AGENTS.md or CLAUDE.md you have.
+-->
 
-- **Evidence, not claims.** A verification report quotes the artifact: command
-  and test count, CI run id for the exact sha, URL/selector, commit hash, asset
-  hash, or benchmark with its sanity check. "Works" is not verification. A
-  change anyone can see also ships the picture: embed the screenshot(s) and the
-  exact URL with the clicks to try it.
-- **A preview is persistent.** Leave the seeded record, visit or row in place,
-  give the exact URL, and list the interactions to try. A smoke whose demo was
-  deleted is verification, not a preview.
-- **Features are product changes, not patches.** Place a slice in the domain and
-  the repository before building it: which app/service owns it, what existing
-  concept it extends or duplicates, which adjacent surfaces it changes (roles,
-  plans, retention, exports, docs), and what the next slice is. A local change
-  that erodes the whole-repo shape is not done.
-- **Deterministic discoveries become checks.** When an invariant, provider
-  ceiling, parsing rule, constraint or reproducible bug is discovered, encode it
-  as a test, management command or script in the same change. Agent memory is
-  not a regression guard.
-- **The instructions improve recursively.** A session that teaches a repeatable
-  lesson updates the owning instruction and, when assertable, adds the check in
-  the same change. If the same correction appears twice, the prose failed: make
-  it executable or move it to where the work happens, and do not append a third
-  paragraph.
+## Environments
+
+<!--
+For each of preview, tst and dev: how to start it, URL, test login, E2E tool.
+Name any environment that needs your permission before an agent changes it.
+-->
+
+## Checks
+
+<!-- The commands to run before every push. -->
+
+## Invariants
+
+<!-- Rules whose breach is costly and no check catches, such as tenant isolation. -->
+
+## Read before you start
+
+<!-- One line per doc: its path, then the work that needs it. -->
+
+## Working rules
+
+- **Evidence, not claims.** Quote the artifact behind every "done": command and
+  test count, CI run for the exact sha, or URL. For a visible change, show the
+  screenshot, the URL and the clicks to try it.
+- **Previews persist.** Leave the demo data in place for the user to try.
+- **Place a feature before building it.** Name the module that owns it, the
+  concept it extends, and the other surfaces it must update.
+- **Discoveries become checks.** Encode a reproducible bug, provider limit or
+  invariant as a test or script in the same change. Propose an instruction edit
+  only when no check can catch it, and replace a line before adding one.

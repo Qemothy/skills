@@ -8,7 +8,7 @@ A minimal fork of [mattpocock/skills](https://github.com/mattpocock/skills), kep
 - Both verify new or changed behaviour live, UI or backend, in an environment running the branch's code: preview, else `tst`, else local dev. Tests or environments the repo does not have, and checks it does not document, are recorded as skipped and do not block. Screenshots of visual changes come back in the final response and are never committed.
 - `implement` builds and verifies in the main session. `implement-spec` delegates to subagents.
 - [`templates/CODING_STANDARDS.md`](./templates/CODING_STANDARDS.md) is a lean core of coding standards for web apps, with topic files in [`templates/docs/standards/`](./templates/docs/standards/), to copy into your app repo.
-- [`templates/AGENTS.md`](./templates/AGENTS.md) is a generic set of agent working rules (evidence, persistent previews, product-change framing, deterministic checks, recursive instructions) to copy into or merge with your app repo's `AGENTS.md`.
+- [`templates/AGENTS.md`](./templates/AGENTS.md) is a lean `AGENTS.md` skeleton: sections for environments, checks, invariants and doc pointers, plus four working rules. Copy it into your app repo or merge it with the `AGENTS.md` you have.
 - Only the reviewer reads the coding standards: **`code-review`** takes the core plus the topic files the diff touches. Implementers are not given them. **`retro`** keeps them up to date, adding new rules to a topic file by default.
 - The release workflow is removed. No skills are added.
 
@@ -37,7 +37,7 @@ Then fill in `This repo` in `CODING_STANDARDS.md` and delete the topics you do n
 
 ## Add the agent rules
 
-`templates/AGENTS.md` holds generic working rules: evidence, persistent previews, product-change framing, deterministic checks and recursive instruction maintenance. The copy command above includes it. In a new repo it becomes `AGENTS.md`; in an existing repo the loop skips it, so merge the rules into the existing `AGENTS.md` or `CLAUDE.md`.
+The copy command above includes `templates/AGENTS.md`. In a new repo it becomes `AGENTS.md`: fill in the sections and delete the ones you do not need. If the repo already has an `AGENTS.md`, the loop skips it, so merge by hand. If it uses `CLAUDE.md`, merge the rules there and delete the copied `AGENTS.md`.
 
 ## List your checks
 
