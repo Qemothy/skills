@@ -1,76 +1,31 @@
 # Web development fork
 
-A minimal fork of [mattpocock/skills](https://github.com/mattpocock/skills). The upstream README follows unchanged below this section.
+A minimal fork of [mattpocock/skills](https://github.com/mattpocock/skills). The upstream README follows unchanged below the line.
 
 ## What this fork changes
 
-- **`implement`** and **`implement-spec`** review against the repo's coding standards, run the full test suite and the repo's own checks (build scripts and CI workflow), and finish with a ready-to-merge PR. The PR stays a draft until the checks, live verification, and CI are green. A human merges.
-- Both verify new or changed behaviour live, UI or backend, in an environment running the branch's code: preview, else `tst`, else local dev. Tests, checks or environments the repo does not have are recorded as skipped and do not block. Screenshots of visual changes come back in the final response and are never committed.
-- `implement` builds and verifies in the main session. `implement-spec` delegates to subagents.
-- [`templates/CODING_STANDARDS.md`](./templates/CODING_STANDARDS.md) is a lean core of coding standards for web apps, with topic files in [`templates/docs/standards/`](./templates/docs/standards/), to copy into your app repo.
-- Only the reviewer reads the coding standards, as upstream intends. Implementers are not given them.
-- The release workflow is removed. No skills are added, and every other skill matches upstream.
+- **`implement`** and **`implement-spec`** finish with a ready-to-merge PR. It stays a draft until the repo's checks, live verification and CI are green. Anything the repo does not have is skipped and reported. A human merges.
+- [`templates/`](./templates/) holds coding standards for web apps, which `code-review` reads once they are in your app repo.
 
-The pages under `docs/` still describe the upstream behaviour of these skills.
+Every other skill matches upstream. The pages under `docs/` describe the upstream behaviour.
 
-## Install this fork
+## Install
 
-Use only this command, from the root of your app repo. The install instructions further down install the upstream skills, not this fork.
+Run this from the root of your app repo, instead of the upstream install commands below:
 
 ```bash
 npx skills@latest add Qemothy/skills -a claude-code -a codex -a opencode -a antigravity
-```
 
-## Add the coding standards
-
-The install command copies skills only. Run this from the root of your app repo. It skips files that already exist:
-
-```bash
+# Coding standards: skips files that already exist
 base=https://raw.githubusercontent.com/Qemothy/skills/main/templates
 for f in CODING_STANDARDS.md docs/standards/{security,api,data,jobs,frontend}.md; do
   [ -e "$f" ] || curl -fsSL --create-dirs "$base/$f" -o "$f"
 done
 ```
 
-Then delete the topics you do not need, with their links. `retro` proposes further updates as you work.
+Then run `/setup-matt-pocock-skills`, as upstream describes.
 
-## Describe your repo
-
-Add this to the app repo's `AGENTS.md` or `CLAUDE.md`, so implementers and reviewers both get it. Keep only facts an agent cannot guess, as pointers to real files.
-
-```markdown
-## This repo
-
-- Errors: `src/lib/errors.ts`
-- Tenant scoping: `src/db/tenant.ts`
-- Job queue: `src/jobs/queue.ts`
-- Design tokens: `src/styles/tokens.css`
-```
-
-## Describe your environments
-
-Add this to the app repo's `AGENTS.md` or `CLAUDE.md` so live verification knows where to run. Keep only the environments you have, and name credentials without ever writing their values.
-
-```markdown
-## Environments
-
-### preview
-- URL: how to find the PR preview URL
-- Deploy check: the CI job or status check to wait for
-
-### tst
-- URL: https://tst.example.com
-- Deploy: how to get a branch onto it, if possible
-
-### dev
-- Start: `npm run dev`
-- URL: http://localhost:3000
-
-### Testing
-- E2E: `npm run e2e`, or "Playwright MCP"
-- Login: `TEST_USER_EMAIL` and `TEST_USER_PASSWORD`
-- UI changes: also check keyboard use, dialog focus and a narrow screen
-```
+If an agent cannot work out how to reach your preview, `tst` or dev environment, or what to check there (such as keyboard use and narrow screens), note it in `AGENTS.md` or `CLAUDE.md`. Name credentials, never write their values.
 
 ## Sync with upstream
 
