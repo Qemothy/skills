@@ -5,7 +5,7 @@ A minimal fork of [mattpocock/skills](https://github.com/mattpocock/skills), kep
 ## What this fork changes
 
 - **`implement`** and **`implement-spec`** follow the repo's coding standards, run its documented pre-push checks, and finish with a ready-to-merge PR. The PR stays a draft until the checks, live verification, and CI are green. A human merges.
-- Both verify new or changed behaviour live, UI or backend, in an environment running the branch's code: preview, else `tst`, else local dev. Checks, tests, or environments the repo does not have are recorded as skipped and do not block. Screenshots of visual changes come back in the final response and are never committed.
+- Both verify new or changed behaviour live, UI or backend, in an environment running the branch's code: preview, else `tst`, else local dev. Checks the repo does not document, and environments it does not have, are recorded as skipped and do not block. Screenshots of visual changes come back in the final response and are never committed.
 - `implement` builds and verifies in the main session. `implement-spec` delegates to subagents.
 - [`templates/CODING_STANDARDS.md`](./templates/CODING_STANDARDS.md) is a lean core of coding standards for web apps, with topic files in [`templates/docs/standards/`](./templates/docs/standards/), to copy into your app repo.
 - `implement`, `implement-spec`, and `code-review` read the core plus only the topic files the work touches. **`retro`** adds new rules to a topic file by default.
@@ -33,6 +33,19 @@ done
 ```
 
 Then fill in `This repo` in `CODING_STANDARDS.md` and delete the topics you do not need, with their links. `retro` proposes further updates as you work.
+
+## List your checks
+
+Add this to the app repo's `AGENTS.md` or `CLAUDE.md`. `implement` and `implement-spec` run exactly these before finishing a PR, and skip the step if none are listed.
+
+```markdown
+## Checks
+
+Run before every push:
+- `npm run lint`
+- `npm run typecheck`
+- `npm test`
+```
 
 ## Describe your environments
 

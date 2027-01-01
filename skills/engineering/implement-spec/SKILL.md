@@ -38,7 +38,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 7. Once all tickets are complete, call the Skill tool with `code-review` once on the integration branch. Fix all issues raised by the code review in a single fresh **implementer subagent**.
 
-8. Use a **validation subagent** to run every documented pre-push check on the integration branch, including the full test suite; if none are documented, it takes them from package scripts and CI config. It fixes failures and reruns. If the repo has no static checks or no tests, record them as skipped.
+8. Use a **validation subagent** to run every documented pre-push check on the integration branch. It fixes failures and reruns. If none are documented, record the checks as skipped and say so in the PR.
 
 9. Push the integration branch and open a draft PR that closes the spec and tickets.
 
