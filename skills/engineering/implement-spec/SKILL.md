@@ -42,7 +42,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 9. Push the integration branch and open a draft PR that closes the spec and tickets.
 
-10. Use a **verification subagent** to exercise the new or changed behaviour, UI or backend, end to end in an environment running the integration branch's code: preview (wait for it to deploy), else tst, else local dev. It saves screenshots of visual changes to a temporary directory outside the repo; show them only in your final response. Have blockers fixed once by a fresh **implementer subagent**, rerun the affected checks, push, and verify once more. If no environment or tool is available, record it as skipped.
+10. Use a **verification subagent** to exercise the new or changed behaviour, UI or backend, end to end in an environment running the integration branch's code: preview (wait for it to deploy), else tst, else local dev. For UI changes, also check keyboard use, dialog focus and a narrow screen. It saves screenshots of visual changes to a temporary directory outside the repo; show them only in your final response. Have blockers fixed once by a fresh **implementer subagent**, rerun the affected checks, push, and verify once more. If no environment or tool is available, record it as skipped.
 
 11. Call the Skill tool with `pr` to write the body, keeping the closing references and naming anything that failed or was skipped. Comment the code review's reports on the PR. Wait for any CI on it to finish, and have failures fixed once by a fresh **implementer subagent**. Mark it ready only if CI is green and the checks and live verification each passed or were skipped as unavailable. Otherwise leave it draft and report the blockers.
 
