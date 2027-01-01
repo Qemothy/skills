@@ -32,7 +32,20 @@ for f in CODING_STANDARDS.md docs/standards/{security,api,data,jobs,frontend}.md
 done
 ```
 
-Then fill in `This repo` in `CODING_STANDARDS.md` and delete the topics you do not need, with their links. `retro` proposes further updates as you work.
+Then delete the topics you do not need, with their links. `retro` proposes further updates as you work.
+
+## Describe your repo
+
+Add this to the app repo's `AGENTS.md` or `CLAUDE.md`, so implementers and reviewers both get it. Keep only facts an agent cannot guess, as pointers to real files.
+
+```markdown
+## This repo
+
+- Errors: `src/lib/errors.ts`
+- Tenant scoping: `src/db/tenant.ts`
+- Job queue: `src/jobs/queue.ts`
+- Design tokens: `src/styles/tokens.css`
+```
 
 ## List your checks
 

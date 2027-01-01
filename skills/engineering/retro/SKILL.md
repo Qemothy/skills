@@ -38,8 +38,8 @@ This means that the review agent should be responsible for imposing coding stand
 
 You have access to several files in the repo:
 
-- `CLAUDE.md`/`AGENTS.md`: these files are pushed to the context window of any agent working in this repo. They should be used incredibly sparingly, usually only for **navigation pointers** to other files.
-- `CODING_STANDARDS.md`: this file is read during review, not implementation. Keep it to repo facts an agent cannot guess, and rules that apply to nearly every change.
+- `CLAUDE.md`/`AGENTS.md`: these files are pushed to the context window of any agent working in this repo. They should be used incredibly sparingly, usually only for **navigation pointers** to other files. Repo facts an agent cannot guess (error type, tenant scoping, job queue, design tokens) go here as pointers to real files, because implementers need them too.
+- `CODING_STANDARDS.md`: this file is read during review, not implementation. Keep it to rules that apply to nearly every change.
 - Topic files linked from `CODING_STANDARDS.md` (`docs/standards/*.md`): read during review when the diff touches that area. New rules go here by default. If no topic fits, create one and link it from the core, saying when to read it. Sharpen or replace an existing rule before adding another, and delete rules that no longer change behaviour.
 - Docs: use docs as references files, pointed to by other files. Look for existing docs before writing new ones.
 - Skills: use skills for docs (since their description goes into the agent's context window), or for user-invoked commands. Follow the advice in the `writing-for-agents` skill.

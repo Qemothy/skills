@@ -4,10 +4,6 @@ For reviewers: read this file for every review, then only the topic files for th
 
 Breaking a **MUST** is a defect. Every other rule is a default: this codebase's conventions win over it, and any other exception needs a stated reason.
 
-## This repo
-
-<!-- Facts an agent cannot guess, as pointers to real files: error type, tenant scoping, job queue, design tokens. -->
-
 ## Every change
 
 - Make the smallest change that fully solves the problem. Every changed line traces to the task.
