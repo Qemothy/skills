@@ -8,7 +8,7 @@
 - **MUST** migrate stored values, such as statuses and permission names, when renaming them.
 - **MUST** store money as integer minor units or decimals, with its currency.
 - For future local events, such as appointments, store the local time and IANA time zone as well as the instant.
-- Never edit a migration that has run in a shared environment.
+- **MUST NOT** edit a migration that has run in a shared environment.
 - Run large backfills in resumable batches, separate from the schema change. Avoid long table locks.
 
 ## Reads and writes

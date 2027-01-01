@@ -19,11 +19,12 @@ Breaking a **MUST** is a defect. Every other rule is a default: this codebase's 
 - Callers and tests go through a module's interface, never its tables or internals. Do not extract a function only to test it.
 - Each behaviour change gets a test that fails without it. Cover the failure paths too.
 - **MUST NOT** weaken, skip, or delete a test to get a green run.
+- Back claims with evidence: "faster" needs a measurement, "works" needs a run.
 
 ## Topics
 
-- [Security](./docs/standards/security.md): endpoints, permissions, tenants, user input, files, secrets, logs
-- [API](./docs/standards/api.md): routes, request and response shapes, events
+- [Security](./docs/standards/security.md): endpoints, login, permissions, tenants, user-supplied URLs, files, secrets, logs
+- [API](./docs/standards/api.md): routes, input validation, request and response shapes, events
 - [Data](./docs/standards/data.md): schema, migrations, queries, transactions, caching
 - [Jobs and integrations](./docs/standards/jobs.md): background work, webhooks, third-party calls
 - [Frontend](./docs/standards/frontend.md): UI, client state
