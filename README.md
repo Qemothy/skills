@@ -7,9 +7,11 @@ A minimal fork of [mattpocock/skills](https://github.com/mattpocock/skills), kep
 - **`implement`** and **`implement-spec`** follow the repo's coding standards, run its documented pre-push checks, and finish with a ready-to-merge PR. The PR stays a draft until the checks, live verification, and CI are green. A human merges.
 - Both verify new or changed behaviour live, UI or backend, in an environment running the branch's code: preview, else `tst`, else local dev. Checks, tests, or environments the repo does not have are recorded as skipped and do not block. Screenshots of visual changes come back in the final response and are never committed.
 - `implement` builds and verifies in the main session. `implement-spec` delegates to subagents.
+- [`templates/CODING_STANDARDS.md`](./templates/CODING_STANDARDS.md) is a lean core of coding standards for web apps, with topic files in [`templates/docs/standards/`](./templates/docs/standards/), to copy into your app repo.
+- `implement`, `implement-spec`, and `code-review` read the core plus only the topic files the work touches. **`retro`** adds new rules to a topic file by default.
 - The release workflow is removed. No skills are added.
 
-The pages under `docs/` still describe the upstream behaviour of these two skills.
+The pages under `docs/` still describe the upstream behaviour of these skills.
 
 ## Install this fork
 
@@ -18,6 +20,19 @@ Use only this command, from the root of your app repo. The install instructions 
 ```bash
 npx skills@latest add Qemothy/skills -a claude-code -a codex -a opencode -a antigravity
 ```
+
+## Add the coding standards
+
+The install command copies skills only. Run this from the root of your app repo. It skips files that already exist:
+
+```bash
+base=https://raw.githubusercontent.com/Qemothy/skills/main/templates
+for f in CODING_STANDARDS.md docs/standards/{security,api,data,jobs,frontend}.md; do
+  [ -e "$f" ] || curl -fsSL --create-dirs "$base/$f" -o "$f"
+done
+```
+
+Then fill in `This repo` in `CODING_STANDARDS.md` and delete the topics you do not need, with their links. `retro` proposes further updates as you work.
 
 ## Describe your environments
 

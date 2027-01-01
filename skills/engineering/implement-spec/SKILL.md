@@ -28,7 +28,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 4. Use a fresh **implementer subagent** for each ticket, each in its own worktree on its own branch. Each implementer subagent:
    - confirms its worktree is based on the integration branch before starting, and resets onto it if not;
-   - reads the coding standards, then calls the Skill tool with `tdd` to build the ticket;
+   - reads the coding standards, plus any topic files they link to for the areas its ticket touches, then calls the Skill tool with `tdd` to build the ticket;
    - runs the fast checks: its own tests, linters, and formatters;
    - merges the integration branch tip into its own branch before reporting done.
 
