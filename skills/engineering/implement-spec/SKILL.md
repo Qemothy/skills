@@ -20,7 +20,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 ## Steps
 
-1. Read the spec and tickets to understand the task graph. Locate the repo's documented pre-push checks and environment notes, and pass their paths to the subagents that need them.
+1. Read the spec and tickets to understand the task graph. Locate the repo's own checks (its `package.json`/build-tool scripts, its CI workflow) and its environment and testing notes, and pass their paths to the subagents that need them.
 
 2. (optional) Use an **exploration subagent** to conduct any exploration required by the tickets - relevant codebase files or external documentation. Ensure the exploration subagent can save files - it should save its markdown notes in a directory outside the repo, accessible by all future subagents. This lets **implementer subagents** focus on implementation rather than exploration.
 
@@ -38,11 +38,11 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 7. Once all tickets are complete, call the Skill tool with `code-review` once on the integration branch. Fix all issues raised by the code review in a single fresh **implementer subagent**.
 
-8. Use a **validation subagent** to run the full test suite and every documented pre-push check on the integration branch. It fixes failures and reruns. Record anything the repo does not have as skipped and say so in the PR.
+8. Use a **validation subagent** to run the full test suite and the repo's own checks on the integration branch. It fixes failures and reruns. Record anything the repo does not have as skipped and say so in the PR.
 
 9. Push the integration branch and open a draft PR that closes the spec and tickets.
 
-10. Use a **verification subagent** to exercise the new or changed behaviour, UI or backend, end to end in an environment running the integration branch's code: preview (wait for it to deploy), else tst, else local dev. For UI changes, also check keyboard use, dialog focus and a narrow screen. It saves screenshots of visual changes to a temporary directory outside the repo; show them only in your final response. Have blockers fixed once by a fresh **implementer subagent**, rerun the affected checks, push, and verify once more. If no environment or tool is available, record it as skipped.
+10. Use a **verification subagent** to exercise the new or changed behaviour, UI or backend, end to end in an environment running the integration branch's code: preview (wait for it to deploy), else tst, else local dev. It follows the repo's testing notes. It saves screenshots of visual changes to a temporary directory outside the repo; show them only in your final response. Have blockers fixed once by a fresh **implementer subagent**, rerun the affected checks, push, and verify once more. If no environment or tool is available, record it as skipped.
 
 11. Call the Skill tool with `pr` to write the body, keeping the closing references and naming anything that failed or was skipped. Comment the code review's reports on the PR. Wait for any CI on it to finish, and have failures fixed once by a fresh **implementer subagent**. Mark it ready only if CI is green and the checks and live verification each passed or were skipped as unavailable. Otherwise leave it draft and report the blockers.
 
